@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: Python: module recommend</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">recommend</strong></td>
+<td class="extra"><a href="../README.md">README</a><br><a href="../recommend.py">recommend.py</a></td></tr></table>
+    <p><span class="code">Подбор&nbsp;фильмов&nbsp;и&nbsp;проверка&nbsp;кинотеатров.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="recommend.html#WatchProviders">WatchProviders</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="WatchProviders">class <strong>WatchProviders</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#WatchProviders">WatchProviders</a>(token='',&nbsp;request=&amp;lt;function&nbsp;request_json&nbsp;at&nbsp;0x100f0efb0&amp;gt;)<br>
+&nbsp;<br>
+Проверяет&nbsp;предложения&nbsp;JustWatch&nbsp;для&nbsp;России&nbsp;через&nbsp;TMDB.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;headers:&nbsp;Заголовки&nbsp;авторизации&nbsp;или&nbsp;пустой&nbsp;словарь&nbsp;без&nbsp;токена.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;request:&nbsp;Функция&nbsp;HTTP&nbsp;или&nbsp;её&nbsp;подмена&nbsp;в&nbsp;тестах.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="WatchProviders-__init__"><strong>__init__</strong></a>(self, token='', request=&lt;function request_json at 0x100f0efb0&gt;)</dt><dd><span class="code">Настроить&nbsp;проверку&nbsp;площадок.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;token:&nbsp;Токен&nbsp;чтения&nbsp;TMDB&nbsp;или&nbsp;пустая&nbsp;строка.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;request:&nbsp;Функция&nbsp;отправки&nbsp;HTTP-запросов.</span></dd></dl>
+
+<dl><dt><a name="WatchProviders-lookup"><strong>lookup</strong></a>(self, movie)</dt><dd><span class="code">Найти&nbsp;поддерживаемые&nbsp;площадки&nbsp;для&nbsp;фильма.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie:&nbsp;Фильм&nbsp;с&nbsp;идентификатором&nbsp;каталога.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Названия&nbsp;площадок,&nbsp;доступных&nbsp;по&nbsp;данным&nbsp;JustWatch&nbsp;в&nbsp;России.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Без&nbsp;токена,&nbsp;числового&nbsp;ID&nbsp;или&nbsp;предложений&nbsp;список&nbsp;пуст.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ServiceError:&nbsp;Запрос&nbsp;завершился&nbsp;ошибкой&nbsp;или&nbsp;ответ&nbsp;некорректен.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-fits"><strong>fits</strong></a>(movie, genre='', certificate=None)</dt><dd><span class="code">Проверить&nbsp;жанр&nbsp;и&nbsp;возрастную&nbsp;маркировку&nbsp;одного&nbsp;фильма.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie:&nbsp;Фильм&nbsp;из&nbsp;каталога.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genre:&nbsp;Обязательный&nbsp;жанр&nbsp;или&nbsp;пустая&nbsp;строка.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;certificate:&nbsp;Максимальная&nbsp;маркировка&nbsp;MPAA&nbsp;или&nbsp;None.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;True,&nbsp;если&nbsp;фильм&nbsp;проходит&nbsp;заданные&nbsp;условия,&nbsp;иначе&nbsp;False.</span></dd></dl>
+ <dl><dt><a name="-movie_card"><strong>movie_card</strong></a>(movie, providers)</dt><dd><span class="code">Подготовить&nbsp;текст&nbsp;сообщения&nbsp;о&nbsp;фильме.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie:&nbsp;Фильм&nbsp;для&nbsp;отображения.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;providers:&nbsp;Источник&nbsp;предложений&nbsp;онлайн-кинотеатров.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Карточка&nbsp;с&nbsp;информацией&nbsp;о&nbsp;фильме&nbsp;и&nbsp;поисковыми&nbsp;ссылками.</span></dd></dl>
+ <dl><dt><a name="-rank_movies"><strong>rank_movies</strong></a>(catalog, title='', mood='', genre='', certificate=None)</dt><dd><span class="code">Найти&nbsp;фильмы&nbsp;через&nbsp;catalog&nbsp;и&nbsp;упорядочить&nbsp;их&nbsp;по&nbsp;выбранным&nbsp;критериям.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;catalog:&nbsp;Объект&nbsp;с&nbsp;методом&nbsp;search.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title:&nbsp;Запрос&nbsp;по&nbsp;названию.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mood:&nbsp;Пункт&nbsp;меню&nbsp;настроения.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genre:&nbsp;Название&nbsp;жанра&nbsp;из&nbsp;меню&nbsp;в&nbsp;формате&nbsp;каталога.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;certificate:&nbsp;Верхняя&nbsp;маркировка&nbsp;или&nbsp;None.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Список&nbsp;из&nbsp;максимум&nbsp;трёх&nbsp;уникальных&nbsp;подходящих&nbsp;фильмов<br>
+&nbsp;&nbsp;&nbsp;&nbsp;в&nbsp;порядке&nbsp;показа.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ServiceError:&nbsp;Каталог&nbsp;недоступен&nbsp;или&nbsp;вернул&nbsp;неверные&nbsp;данные.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ALIASES</strong> = {'ivi': 'иви', 'kinopoisk': 'кинопоиск'}<br>
+<strong>CERTIFICATES</strong> = ('G', 'PG', 'PG-13', 'R', 'NC-17')<br>
+<strong>CINEMAS</strong> = {'KION': 'kion.ru', 'Okko': 'okko.tv', 'Иви': 'ivi.ru', 'Кинопоиск': 'kinopoisk.ru'}<br>
+<strong>GENRES</strong> = {'Анимация': 'Animation', 'Драма': 'Drama', 'Комедия': 'Comedy', 'Приключения': 'Adventure', 'Семейный': 'Family', 'Триллер': 'Thriller', 'Ужасы': 'Horror', 'Фантастика': 'Sci-Fi'}<br>
+<strong>MOODS</strong> = {'Повеселиться': Mood(genre_weights=((35, 0.75), (16, 0.25)), keyword_ids=(303310, 324713, 325765, 325782)), 'Погрустить': Mood(genre_weights=((18, 0.65), (10749, 0.35)), keyword_ids=()), 'Пощекотать нервы': Mood(genre_weights=((53, 0.4), (27, 0.35), (9648, 0.25)), keyword_ids=()), 'Приключения и открытия': Mood(genre_weights=((12, 0.2), (14, 0.35), (878,....1)), keyword_ids=(170362, 1566, 322942, 170351)), 'Уютный вечер': Mood(genre_weights=((10749, 0.3), (10751, 0.3), ...8, 0.2)), keyword_ids=(9763, 6054, 18035, 10683)), 'Экшен и адреналин': Mood(genre_weights=((28, 0.3), (12, 0.3), (53, 0.2), (80, 0.2)), keyword_ids=())}<br>
+<strong>TMDB</strong> = 'https://api.themoviedb.org/3'</td></tr></table>
+</body></html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: Python: module gbf_tmdb.moods</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="gbf_tmdb.html" class="white">gbf_tmdb</a>.moods</strong></td>
+<td class="extra"><a href="../README.md">README</a><br><a href="../gbf_tmdb/moods.py">gbf_tmdb/moods.py</a></td></tr></table>
+    <p><span class="code">Модель&nbsp;настроений&nbsp;из&nbsp;gbf_tmdb,&nbsp;адаптированная&nbsp;к&nbsp;выдаче&nbsp;IMDb.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="gbf_tmdb.moods.html#Mood">Mood</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Mood">class <strong>Mood</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Mood">Mood</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genre_weights:&nbsp;__dataclass_type_genre_weights__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;keyword_ids:&nbsp;__dataclass_type_keyword_ids__&nbsp;=&nbsp;()<br>
+)&nbsp;-&amp;gt;&nbsp;__dataclass___init___return_type__<br>
+&nbsp;<br>
+Вес&nbsp;жанров&nbsp;и&nbsp;список&nbsp;ключевых&nbsp;слов&nbsp;для&nbsp;одного&nbsp;настроения.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genre_weights:&nbsp;Пары&nbsp;«ID&nbsp;жанра&nbsp;TMDB,&nbsp;вес&nbsp;жанра».<br>
+&nbsp;&nbsp;&nbsp;&nbsp;keyword_ids:&nbsp;Идентификаторы&nbsp;ключевых&nbsp;слов&nbsp;TMDB.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Mood-__delattr__"><strong>__delattr__</strong></a>(self, name)</dt><dd><span class="code">Implement&nbsp;delattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="Mood-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Mood-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Mood-__init__"><strong>__init__</strong></a>(
+    self,
+    genre_weights: __dataclass_type_genre_weights__,
+    keyword_ids: __dataclass_type_keyword_ids__ = ()
+) -&gt; __dataclass___init___return_type__</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Mood-__replace__"><strong>__replace__</strong></a> = _replace(self, /, **changes)<span class="grey"><span class="heading-text"> from <a href="dataclasses.html">dataclasses</a></span></span></dt></dl>
+
+<dl><dt><a name="Mood-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Mood-__setattr__"><strong>__setattr__</strong></a>(self, name, value)</dt><dd><span class="code">Implement&nbsp;setattr(self,&nbsp;name,&nbsp;value).</span></dd></dl>
+
+<dl><dt><a name="Mood-calculate_genre_score"><strong>calculate_genre_score</strong></a>(self, movie_genre_ids)</dt><dd><span class="code">Сложить&nbsp;веса&nbsp;жанров,&nbsp;присутствующих&nbsp;у&nbsp;фильма.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie_genre_ids:&nbsp;Идентификаторы&nbsp;жанров&nbsp;фильма.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Суммарный&nbsp;вес&nbsp;совпавших&nbsp;жанров.</span></dd></dl>
+
+<dl><dt><a name="Mood-calculate_keyword_score"><strong>calculate_keyword_score</strong></a>(self, movie_keyword_ids)</dt><dd><span class="code">Посчитать,&nbsp;какая&nbsp;доля&nbsp;ключевых&nbsp;слов&nbsp;настроения&nbsp;есть&nbsp;у&nbsp;фильма.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie_keyword_ids:&nbsp;Идентификаторы&nbsp;ключевых&nbsp;слов&nbsp;фильма.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Доля&nbsp;совпадений&nbsp;от&nbsp;0&nbsp;до&nbsp;1.&nbsp;Без&nbsp;ключевых&nbsp;слов&nbsp;настроения&nbsp;—&nbsp;0.</span></dd></dl>
+
+<dl><dt><a name="Mood-calculate_score"><strong>calculate_score</strong></a>(self, movie_genre_ids, movie_keyword_ids=())</dt><dd><span class="code">Уточнить&nbsp;оценку&nbsp;по&nbsp;жанрам&nbsp;с&nbsp;помощью&nbsp;ключевых&nbsp;слов.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie_genre_ids:&nbsp;Идентификаторы&nbsp;жанров&nbsp;фильма.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie_keyword_ids:&nbsp;Идентификаторы&nbsp;ключевых&nbsp;слов&nbsp;фильма.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Оценка&nbsp;по&nbsp;формуле&nbsp;«жанровый&nbsp;вес&nbsp;×&nbsp;(1&nbsp;+&nbsp;доля&nbsp;совпадений)».</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>genres</strong></dt>
+<dd><span class="code">Вернуть&nbsp;названия&nbsp;жанров,&nbsp;которые&nbsp;понимает&nbsp;поиск&nbsp;IMDb.</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__dataclass_fields__</strong> = {'genre_weights': Field(name='genre_weights',type=tuple[tuple[int,...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'keyword_ids': Field(name='keyword_ids',type=tuple[int, ...],de...xy({}),kw_only=False,doc=None,_field_type=_FIELD)}</dl>
+
+<dl><dt><strong>__dataclass_params__</strong> = _DataclassParams(init=True,repr=True,eq=True,ord...rue,kw_only=False,slots=False,weakref_slot=False)</dl>
+
+<dl><dt><strong>__match_args__</strong> = ('genre_weights', 'keyword_ids')</dl>
+
+<dl><dt><strong>keyword_ids</strong> = ()</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-movie_genre_ids"><strong>movie_genre_ids</strong></a>(genres)</dt><dd><span class="code">Перевести&nbsp;известные&nbsp;жанры&nbsp;IMDb&nbsp;в&nbsp;числовые&nbsp;идентификаторы&nbsp;TMDB.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genres:&nbsp;Названия&nbsp;жанров&nbsp;в&nbsp;карточке&nbsp;IMDb.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Множество&nbsp;идентификаторов&nbsp;TMDB&nbsp;для&nbsp;известных&nbsp;жанров.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>GENRE_IDS</strong> = {'Action': 28, 'Adventure': 12, 'Animation': 16, 'Comedy': 35, 'Crime': 80, 'Drama': 18, 'Family': 10751, 'Fantasy': 14, 'Horror': 27, 'Mystery': 9648, ...}<br>
+<strong>MOODS</strong> = {'Повеселиться': Mood(genre_weights=((35, 0.75), (16, 0.25)), keyword_ids=(303310, 324713, 325765, 325782)), 'Погрустить': Mood(genre_weights=((18, 0.65), (10749, 0.35)), keyword_ids=()), 'Пощекотать нервы': Mood(genre_weights=((53, 0.4), (27, 0.35), (9648, 0.25)), keyword_ids=()), 'Приключения и открытия': Mood(genre_weights=((12, 0.2), (14, 0.35), (878,....1)), keyword_ids=(170362, 1566, 322942, 170351)), 'Уютный вечер': Mood(genre_weights=((10749, 0.3), (10751, 0.3), ...8, 0.2)), keyword_ids=(9763, 6054, 18035, 10683)), 'Экшен и адреналин': Mood(genre_weights=((28, 0.3), (12, 0.3), (53, 0.2), (80, 0.2)), keyword_ids=())}</td></tr></table>
+</body></html>

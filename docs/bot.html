@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: Python: module bot</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">bot</strong></td>
+<td class="extra"><a href="../README.md">README</a><br><a href="../bot.py">bot.py</a></td></tr></table>
+    <p><span class="code">Диалог&nbsp;в&nbsp;Telegram&nbsp;и&nbsp;запуск&nbsp;демо.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="argparse.html">argparse</a><br>
+<a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+<a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="bot.html#DemoCatalog">DemoCatalog</a>
+</dt><dt class="heading-text"><a href="bot.html#MovieBot">MovieBot</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="DemoCatalog">class <strong>DemoCatalog</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#DemoCatalog">DemoCatalog</a>(path)<br>
+&nbsp;<br>
+Использует&nbsp;локальный&nbsp;каталог&nbsp;вместо&nbsp;сетевых&nbsp;запросов.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movies:&nbsp;Список&nbsp;фильмов,&nbsp;прочитанных&nbsp;из&nbsp;демофайла.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="DemoCatalog-__init__"><strong>__init__</strong></a>(self, path)</dt><dd><span class="code">Загрузить&nbsp;локальные&nbsp;записи.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;path:&nbsp;Путь&nbsp;к&nbsp;JSON-файлу&nbsp;в&nbsp;кодировке&nbsp;UTF-8.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;OSError:&nbsp;Файл&nbsp;не&nbsp;удалось&nbsp;открыть&nbsp;или&nbsp;прочитать.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Файл&nbsp;содержит&nbsp;неверный&nbsp;JSON&nbsp;или&nbsp;записи&nbsp;фильмов.</span></dd></dl>
+
+<dl><dt><a name="DemoCatalog-certify"><strong>certify</strong></a>(self, movie)</dt><dd><span class="code">Взять&nbsp;фильм&nbsp;с&nbsp;уже&nbsp;загруженными&nbsp;из&nbsp;файла&nbsp;данными.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie:&nbsp;Фильм&nbsp;из&nbsp;локального&nbsp;каталога.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Тот&nbsp;же&nbsp;фильм&nbsp;с&nbsp;исходной&nbsp;маркировкой,&nbsp;если&nbsp;она&nbsp;указана.</span></dd></dl>
+
+<dl><dt><a name="DemoCatalog-search"><strong>search</strong></a>(self, title='', genre='', certificate=None)</dt><dd><span class="code">Найти&nbsp;фильмы&nbsp;в&nbsp;локальном&nbsp;каталоге.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title:&nbsp;Необязательная&nbsp;часть&nbsp;названия.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genre:&nbsp;Название&nbsp;жанра&nbsp;или&nbsp;пустая&nbsp;строка.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;certificate:&nbsp;Максимальная&nbsp;маркировка&nbsp;MPAA&nbsp;или&nbsp;None.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Список&nbsp;подходящих&nbsp;фильмов.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="MovieBot">class <strong>MovieBot</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#MovieBot">MovieBot</a>(catalog,&nbsp;providers)<br>
+&nbsp;<br>
+Обрабатывает&nbsp;сообщения&nbsp;независимо&nbsp;от&nbsp;способа&nbsp;доставки.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;catalog:&nbsp;Каталог&nbsp;фильмов&nbsp;с&nbsp;методами&nbsp;поиска&nbsp;и&nbsp;проверки&nbsp;маркировки.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;providers:&nbsp;Источник&nbsp;данных&nbsp;о&nbsp;площадках.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;answers:&nbsp;Состояния&nbsp;по&nbsp;ID&nbsp;чата.&nbsp;Список&nbsp;хранит&nbsp;ответы&nbsp;подбора,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;а&nbsp;None&nbsp;означает,&nbsp;что&nbsp;бот&nbsp;ждёт&nbsp;название&nbsp;фильма.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="MovieBot-__init__"><strong>__init__</strong></a>(self, catalog, providers)</dt><dd><span class="code">Подключить&nbsp;источники&nbsp;данных&nbsp;и&nbsp;начать&nbsp;с&nbsp;пустых&nbsp;диалогов.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;catalog:&nbsp;Каталог&nbsp;фильмов.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;providers:&nbsp;Сервис&nbsp;проверки&nbsp;площадок.</span></dd></dl>
+
+<dl><dt><a name="MovieBot-handle"><strong>handle</strong></a>(self, chat_id, text)</dt><dd><span class="code">Обработать&nbsp;команду&nbsp;или&nbsp;очередной&nbsp;ответ&nbsp;пользователя.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;chat_id:&nbsp;Идентификатор&nbsp;личного&nbsp;чата.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;text:&nbsp;Входящий&nbsp;текст&nbsp;сообщения&nbsp;или&nbsp;текстовой&nbsp;кнопки.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Пара&nbsp;из&nbsp;списка&nbsp;сообщений&nbsp;и&nbsp;кортежа&nbsp;подписей&nbsp;кнопок.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Пустой&nbsp;кортеж&nbsp;скрывает&nbsp;клавиатуру.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-main"><strong>main</strong></a>(argv=None)</dt><dd><span class="code">Запустить&nbsp;демонстрацию&nbsp;или&nbsp;Telegram-бота.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;argv:&nbsp;Аргументы&nbsp;запуска&nbsp;или&nbsp;None,&nbsp;чтобы&nbsp;прочитать&nbsp;их&nbsp;из&nbsp;консоли.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;при&nbsp;успешном&nbsp;завершении&nbsp;и&nbsp;2&nbsp;при&nbsp;обработанной&nbsp;ошибке&nbsp;запуска.</span></dd></dl>
+ <dl><dt><a name="-poll"><strong>poll</strong></a>(token, bot, request=&lt;function request_json at 0x100f0efb0&gt;)</dt><dd><span class="code">Получать&nbsp;личные&nbsp;сообщения&nbsp;через&nbsp;long&nbsp;polling&nbsp;и&nbsp;отправлять&nbsp;ответы.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;token:&nbsp;Токен&nbsp;бота&nbsp;Telegram.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bot:&nbsp;Обработчик&nbsp;диалога&nbsp;с&nbsp;методом&nbsp;handle.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;request:&nbsp;Функция&nbsp;HTTP&nbsp;или&nbsp;её&nbsp;подмена&nbsp;в&nbsp;тестах.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ServiceError:&nbsp;Telegram&nbsp;вернул&nbsp;ошибку,&nbsp;при&nbsp;которой&nbsp;цикл&nbsp;прекращается.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;KeyboardInterrupt:&nbsp;Пользователь&nbsp;остановил&nbsp;процесс&nbsp;через&nbsp;Ctrl+C.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ABOUT</strong> = 'Данные о фильмах предоставлены TMDB.<span class="repr">\n</span>This produc... or certified by TMDB.<span class="repr">\n</span>https://www.themoviedb.org'<br>
+<strong>ANY</strong> = 'Любой вариант'<br>
+<strong>CERTIFICATES</strong> = ('G', 'PG', 'PG-13', 'R', 'NC-17')<br>
+<strong>COMMANDS</strong> = {'Подобрать фильм': '/pick', 'Поиск по названию': '/find'}<br>
+<strong>DEMO_DATA</strong> = PosixPath('data/demo_movies.json')<br>
+<strong>FIND</strong> = 'Поиск по названию'<br>
+<strong>GENRES</strong> = {'Анимация': 'Animation', 'Драма': 'Drama', 'Комедия': 'Comedy', 'Приключения': 'Adventure', 'Семейный': 'Family', 'Триллер': 'Thriller', 'Ужасы': 'Horror', 'Фантастика': 'Sci-Fi'}<br>
+<strong>MENU</strong> = ('Подобрать фильм', 'Поиск по названию')<br>
+<strong>MOODS</strong> = {'Повеселиться': Mood(genre_weights=((35, 0.75), (16, 0.25)), keyword_ids=(303310, 324713, 325765, 325782)), 'Погрустить': Mood(genre_weights=((18, 0.65), (10749, 0.35)), keyword_ids=()), 'Пощекотать нервы': Mood(genre_weights=((53, 0.4), (27, 0.35), (9648, 0.25)), keyword_ids=()), 'Приключения и открытия': Mood(genre_weights=((12, 0.2), (14, 0.35), (878,....1)), keyword_ids=(170362, 1566, 322942, 170351)), 'Уютный вечер': Mood(genre_weights=((10749, 0.3), (10751, 0.3), ...8, 0.2)), keyword_ids=(9763, 6054, 18035, 10683)), 'Экшен и адреналин': Mood(genre_weights=((28, 0.3), (12, 0.3), (53, 0.2), (80, 0.2)), keyword_ids=())}<br>
+<strong>PICK</strong> = 'Подобрать фильм'<br>
+<strong>QUESTIONS</strong> = (('Какое у тебя настроение?', ('Повеселиться', 'Уютный вечер', 'Погрустить', 'Пощекотать нервы', 'Приключения и открытия', 'Экшен и адреналин', 'Любой вариант')), ('Какой жанр выбираем?', ('Комедия', 'Драма', 'Приключения', 'Фантастика', 'Семейный', 'Триллер', 'Ужасы', 'Анимация', 'Любой вариант')), ('Максимальная возрастная маркировка MPAA?', ('G', 'PG', 'PG-13', 'R', 'NC-17', 'Любой вариант')))</td></tr></table>
+</body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: Python: module catalog</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">catalog</strong></td>
+<td class="extra"><a href="../README.md">README</a><br><a href="../catalog.py">catalog.py</a></td></tr></table>
+    <p><span class="code">Данные&nbsp;о&nbsp;фильмах&nbsp;и&nbsp;запросы&nbsp;к&nbsp;внешним&nbsp;сервисам.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="requests.html">requests</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#Exception">builtins.Exception</a>(<a href="builtins.html#BaseException">builtins.BaseException</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="catalog.html#ServiceError">ServiceError</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="catalog.html#Movie">Movie</a>
+</dt><dt class="heading-text"><a href="catalog.html#TmdbCatalog">TmdbCatalog</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Movie">class <strong>Movie</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Movie">Movie</a>(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie_id:&nbsp;__dataclass_type_movie_id__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title:&nbsp;__dataclass_type_title__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genres:&nbsp;__dataclass_type_genres__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;certificate:&nbsp;__dataclass_type_certificate__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;year:&nbsp;__dataclass_type_year__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rating:&nbsp;__dataclass_type_rating__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;votes:&nbsp;__dataclass_type_votes__,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;original_title:&nbsp;__dataclass_type_original_title__&nbsp;=&nbsp;''<br>
+)&nbsp;-&amp;gt;&nbsp;__dataclass___init___return_type__<br>
+&nbsp;<br>
+Фильм&nbsp;TMDB&nbsp;или&nbsp;локального&nbsp;каталога.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie_id:&nbsp;Числовой&nbsp;ID&nbsp;TMDB&nbsp;или&nbsp;строковый&nbsp;ID&nbsp;локального&nbsp;фильма.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title:&nbsp;Название,&nbsp;которое&nbsp;отображается&nbsp;в&nbsp;карточке.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genres:&nbsp;Кортеж&nbsp;названий&nbsp;известных&nbsp;жанров.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;certificate:&nbsp;Маркировка&nbsp;MPAA&nbsp;или&nbsp;None,&nbsp;если&nbsp;она&nbsp;неизвестна.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;year:&nbsp;Год&nbsp;выхода&nbsp;или&nbsp;None.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;rating:&nbsp;Оценка&nbsp;зрителей&nbsp;по&nbsp;десятибалльной&nbsp;шкале&nbsp;или&nbsp;None.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;votes:&nbsp;Число&nbsp;голосов,&nbsp;учитываемое&nbsp;при&nbsp;сортировке.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;original_title:&nbsp;Оригинальное&nbsp;название&nbsp;или&nbsp;пустая&nbsp;строка.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Movie-__delattr__"><strong>__delattr__</strong></a>(self, name)</dt><dd><span class="code">Implement&nbsp;delattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="Movie-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="Movie-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="Movie-__init__"><strong>__init__</strong></a>(
+    self,
+    movie_id: __dataclass_type_movie_id__,
+    title: __dataclass_type_title__,
+    genres: __dataclass_type_genres__,
+    certificate: __dataclass_type_certificate__,
+    year: __dataclass_type_year__,
+    rating: __dataclass_type_rating__,
+    votes: __dataclass_type_votes__,
+    original_title: __dataclass_type_original_title__ = ''
+) -&gt; __dataclass___init___return_type__</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Movie-__replace__"><strong>__replace__</strong></a> = _replace(self, /, **changes)<span class="grey"><span class="heading-text"> from <a href="dataclasses.html">dataclasses</a></span></span></dt></dl>
+
+<dl><dt><a name="Movie-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Movie-__setattr__"><strong>__setattr__</strong></a>(self, name, value)</dt><dd><span class="code">Implement&nbsp;setattr(self,&nbsp;name,&nbsp;value).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__dataclass_fields__</strong> = {'certificate': Field(name='certificate',type=str | None,default...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'genres': Field(name='genres',type=tuple[str, ...],default...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'movie_id': Field(name='movie_id',type=int | str,default=&lt;da...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'original_title': Field(name='original_title',type=&lt;class 'str'&gt;,d...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'rating': Field(name='rating',type=float | None,default=&lt;d...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'title': Field(name='title',type=&lt;class 'str'&gt;,default=&lt;d...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'votes': Field(name='votes',type=&lt;class 'int'&gt;,default=&lt;d...xy({}),kw_only=False,doc=None,_field_type=_FIELD), 'year': Field(name='year',type=int | None,default=&lt;datac...xy({}),kw_only=False,doc=None,_field_type=_FIELD)}</dl>
+
+<dl><dt><strong>__dataclass_params__</strong> = _DataclassParams(init=True,repr=True,eq=True,ord...rue,kw_only=False,slots=False,weakref_slot=False)</dl>
+
+<dl><dt><strong>__match_args__</strong> = ('movie_id', 'title', 'genres', 'certificate', 'year', 'rating', 'votes', 'original_title')</dl>
+
+<dl><dt><strong>original_title</strong> = ''</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ServiceError">class <strong>ServiceError</strong></a>(<a href="builtins.html#Exception">builtins.Exception</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ServiceError">ServiceError</a>(status=None)<br>
+&nbsp;<br>
+Ошибка&nbsp;запроса&nbsp;или&nbsp;структуры&nbsp;ответа&nbsp;API.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;status:&nbsp;HTTP-код&nbsp;ответа&nbsp;или&nbsp;None,&nbsp;если&nbsp;код&nbsp;неизвестен.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="catalog.html#ServiceError">ServiceError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ServiceError-__init__"><strong>__init__</strong></a>(self, status=None)</dt><dd><span class="code">Создать&nbsp;исключение&nbsp;с&nbsp;понятным&nbsp;текстом.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;status:&nbsp;HTTP-код&nbsp;ответа&nbsp;или&nbsp;None&nbsp;при&nbsp;неизвестной&nbsp;причине.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Static methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="ServiceError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#Exception">builtins.Exception</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="ServiceError-__reduce__"><strong>__reduce__</strong></a>(self, /)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-__setstate__"><strong>__setstate__</strong></a>(self, state, /)</dt></dl>
+
+<dl><dt><a name="ServiceError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="ServiceError-add_note"><strong>add_note</strong></a>(self, note, /)</dt><dd><span class="code">Add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="ServiceError-with_traceback"><strong>with_traceback</strong></a>(self, tb, /)</dt><dd><span class="code">Set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TmdbCatalog">class <strong>TmdbCatalog</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TmdbCatalog">TmdbCatalog</a>(token,&nbsp;request=&amp;lt;function&nbsp;request_json&nbsp;at&nbsp;0x100f0efb0&amp;gt;)<br>
+&nbsp;<br>
+Поиск&nbsp;по&nbsp;названию&nbsp;и&nbsp;подбор&nbsp;через&nbsp;TMDB.<br>
+&nbsp;<br>
+Attributes:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;headers:&nbsp;Заголовки&nbsp;авторизации&nbsp;для&nbsp;запросов.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;request:&nbsp;Функция&nbsp;HTTP&nbsp;или&nbsp;её&nbsp;подмена&nbsp;в&nbsp;тестах.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TmdbCatalog-__init__"><strong>__init__</strong></a>(self, token, request=&lt;function request_json at 0x100f0efb0&gt;)</dt><dd><span class="code">Подготовить&nbsp;авторизацию&nbsp;приложения.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;token:&nbsp;Токен&nbsp;чтения&nbsp;TMDB.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;request:&nbsp;Функция&nbsp;отправки&nbsp;HTTP-запросов.</span></dd></dl>
+
+<dl><dt><a name="TmdbCatalog-certify"><strong>certify</strong></a>(self, movie)</dt><dd><span class="code">Проверить&nbsp;возрастную&nbsp;маркировку&nbsp;по&nbsp;релизам&nbsp;фильма&nbsp;в&nbsp;США.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;movie:&nbsp;Фильм&nbsp;с&nbsp;числовым&nbsp;идентификатором&nbsp;TMDB.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Копия&nbsp;фильма&nbsp;с&nbsp;самой&nbsp;строгой&nbsp;известной&nbsp;маркировкой&nbsp;США.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Если&nbsp;подходящих&nbsp;данных&nbsp;нет,&nbsp;поле&nbsp;certificate&nbsp;равно&nbsp;None.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#ServiceError">ServiceError</a>:&nbsp;Запрос&nbsp;завершился&nbsp;ошибкой&nbsp;или&nbsp;ответ&nbsp;некорректен.</span></dd></dl>
+
+<dl><dt><a name="TmdbCatalog-search"><strong>search</strong></a>(self, title='', genre='', certificate=None)</dt><dd><span class="code">Найти&nbsp;фильмы&nbsp;по&nbsp;названию&nbsp;или&nbsp;запросить&nbsp;подбор&nbsp;кандидатов.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;title:&nbsp;Текст&nbsp;для&nbsp;поиска&nbsp;по&nbsp;названию&nbsp;или&nbsp;пустая&nbsp;строка.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;genre:&nbsp;Название&nbsp;жанра&nbsp;для&nbsp;подбора&nbsp;или&nbsp;пустая&nbsp;строка.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;certificate:&nbsp;Максимальная&nbsp;маркировка&nbsp;для&nbsp;подбора&nbsp;или&nbsp;None.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Список&nbsp;фильмов&nbsp;без&nbsp;подтверждённых&nbsp;индивидуальных&nbsp;маркировок.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#ServiceError">ServiceError</a>:&nbsp;Запрос&nbsp;завершился&nbsp;ошибкой&nbsp;или&nbsp;ответ&nbsp;некорректен.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-parse_movie"><strong>parse_movie</strong></a>(record)</dt><dd><span class="code">Преобразовать&nbsp;запись&nbsp;из&nbsp;локального&nbsp;демофайла.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;record:&nbsp;Сырая&nbsp;запись&nbsp;из&nbsp;JSON.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Объект&nbsp;<a href="#Movie">Movie</a>&nbsp;либо&nbsp;None,&nbsp;если&nbsp;запись&nbsp;не&nbsp;подходит.</span></dd></dl>
+ <dl><dt><a name="-parse_tmdb_movie"><strong>parse_tmdb_movie</strong></a>(record)</dt><dd><span class="code">Преобразовать&nbsp;одну&nbsp;запись&nbsp;из&nbsp;результатов&nbsp;поиска&nbsp;TMDB.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;record:&nbsp;Сырая&nbsp;запись&nbsp;из&nbsp;ответа&nbsp;API.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Объект&nbsp;<a href="#Movie">Movie</a>&nbsp;либо&nbsp;None&nbsp;для&nbsp;записи&nbsp;без&nbsp;корректного&nbsp;ID&nbsp;или&nbsp;названия.</span></dd></dl>
+ <dl><dt><a name="-request_json"><strong>request_json</strong></a>(url, *, params=None, headers=None, body=None, timeout=15)</dt><dd><span class="code">Выполнить&nbsp;запрос&nbsp;и&nbsp;вернуть&nbsp;словарь&nbsp;из&nbsp;JSON.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;url:&nbsp;Адрес.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;params:&nbsp;Параметры&nbsp;GET.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;headers:&nbsp;Заголовки&nbsp;API.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;body:&nbsp;Словарь&nbsp;для&nbsp;POST&nbsp;или&nbsp;None.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;timeout:&nbsp;Сетевой&nbsp;таймаут&nbsp;в&nbsp;секундах.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Словарь,&nbsp;разобранный&nbsp;из&nbsp;JSON-ответа.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#ServiceError">ServiceError</a>:&nbsp;Сбой&nbsp;HTTP&nbsp;или&nbsp;неверный&nbsp;ответ.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>CERTIFICATES</strong> = ('G', 'PG', 'PG-13', 'R', 'NC-17')<br>
+<strong>GENRE_IDS</strong> = {'Action': 28, 'Adventure': 12, 'Animation': 16, 'Comedy': 35, 'Crime': 80, 'Drama': 18, 'Family': 10751, 'Fantasy': 14, 'Horror': 27, 'Mystery': 9648, ...}<br>
+<strong>GENRE_NAMES</strong> = {12: 'Adventure', 14: 'Fantasy', 16: 'Animation', 18: 'Drama', 27: 'Horror', 28: 'Action', 35: 'Comedy', 53: 'Thriller', 80: 'Crime', 878: 'Sci-Fi', ...}<br>
+<strong>TMDB</strong> = 'https://api.themoviedb.org/3'</td></tr></table>
+</body></html>

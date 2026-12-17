@@ -1,0 +1,21 @@
+[
+  {
+    "id": "tt1049413", "type": "movie", "title": "Up", "year": 2009,
+    "genres": ["Animation", "Adventure", "Comedy", "Drama", "Family"],
+    "rating": 8.3, "votes": 1200000, "certificate": "PG"
+  },
+  {
+    "id": "tt0910970", "type": "movie", "title": "WALL·E", "year": 2008,
+    "genres": ["Animation", "Adventure", "Family", "Sci-Fi"],
+    "rating": 8.4, "votes": 1100000, "certificate": "G"
+  },
+  {
+    "id": "tt1375666", "type": "movie", "title": "Inception", "year": 2010,
+    "genres": ["Action", "Adventure", "Sci-Fi", "Thriller"],
+    "rating": 8.8, "votes": 2800000, "certificate": "PG-13"
+  },
+  {
+    "id": "tt1396484", "type": "movie", "title": "It", "year": 2017,
+    "genres": ["Horror"], "rating": 7.3, "votes": 650000, "certificate": "R"
+  }
+]
